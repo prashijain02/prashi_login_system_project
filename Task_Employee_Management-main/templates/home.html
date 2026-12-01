@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - Employee Management System{% endblock %}
+
+{% block content %}
+
+    <div class="hero-box">
+        <h2>Employee Management Portal</h2>
+        <p>A simple and efficient web application built with Django to manage, view, and organize company staff records without requiring a database.</p>
+        <div class="hero-actions">
+            <a href="{% url 'employee_list' %}" class="btn btn-primary">View Employee Directory</a>
+            <a href="{% url 'about' %}" class="btn btn-outline">Learn More</a>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ total_count }}</h3>
+            <p>Total Employees</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ department_count }}</h3>
+            <p>Departments</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ active_count }}</h3>
+            <p>Active Staff</p>
+        </div>
+    </div>
+
+    <!-- Featured Employees Section -->
+    <div class="page-header">
+        <h1>Recently Added Employees</h1>
+        <a href="{% url 'employee_list' %}" class="btn btn-sm btn-outline">View All ({{ total_count }}) &rarr;</a>
+    </div>
+
+    <div class="employee-grid">
+        {% for emp in recent_employees %}
+            <div class="employee-card">
+                <img src="{% static emp.profile_image %}" alt="{{ emp.name }}" class="card-avatar">
+                <h3 class="card-name">{{ emp.name }}</h3>
+                <p class="card-designation">{{ emp.designation }}</p>
+                <p class="card-dept">{{ emp.department }}</p>
+
+                <table class="card-info-table">
+                    <tr>
+                        <td>Emp ID:</td>
+                        <td>#{{ emp.id }}</td>
+                    </tr>
+                    <tr>
+                        <td>City:</td>
+                        <td>{{ emp.city }}</td>
+                    </tr>
+                    <tr>
+                        <td>Salary:</td>
+                        <td>₹{{ emp.salary }}</td>
+                    </tr>
+                    <tr>
+                        <td>Level:</td>
+                        <td>
+                            {% if emp.salary_level == "Senior Level" %}
+                                <span class="badge badge-senior">{{ emp.salary_level }}</span>
+                            {% elif emp.salary_level == "Mid Level" %}
+                                <span class="badge badge-mid">{{ emp.salary_level }}</span>
+                            {% else %}
+                                <span class="badge badge-junior">{{ emp.salary_level }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Status:</td>
+                        <td>
+                            {% if emp.status == "Active" %}
+                                <span class="badge badge-active">{{ emp.status }}</span>
+                            {% else %}
+                                <span class="badge badge-on-leave">{{ emp.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+
+                <a href="{% url 'employee_details' emp.id %}" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endblock %}

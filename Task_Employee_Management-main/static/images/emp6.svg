@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="58" fill="#f3e8ff" stroke="#a855f7" stroke-width="2"/>
+  <!-- Hair long -->
+  <path d="M30 46 C30 20, 90 20, 90 46 C90 76, 84 86, 80 92 L40 92 C36 86, 30 76, 30 46 Z" fill="#1e1b4b"/>
+  <!-- Head -->
+  <circle cx="60" cy="46" r="21" fill="#fed7aa"/>
+  <!-- Hair bangs -->
+  <path d="M37 38 C42 28, 78 28, 83 38 C75 32, 60 30, 37 38 Z" fill="#1e1b4b"/>
+  <!-- Eyes -->
+  <circle cx="53" cy="46" r="2.5" fill="#1f2937"/>
+  <circle cx="67" cy="46" r="2.5" fill="#1f2937"/>
+  <!-- Smile -->
+  <path d="M54 55 Q60 60 66 55" stroke="#7e22ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Body -->
+  <path d="M26 105 C28 80, 42 74, 60 74 C78 74, 92 80, 94 105 Z" fill="#7c3aed"/>
+  <polygon points="60,74 53,88 67,88" fill="#f5f3ff"/>
+</svg>

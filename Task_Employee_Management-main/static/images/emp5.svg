@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="58" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+  <!-- Head -->
+  <circle cx="60" cy="46" r="22" fill="#fed7aa"/>
+  <!-- Spiky dark hair -->
+  <path d="M37 40 L45 23 L55 30 L62 20 L70 30 L78 22 L83 40 Z" fill="#1f2937"/>
+  <!-- Eyes -->
+  <circle cx="53" cy="47" r="2.5" fill="#1f2937"/>
+  <circle cx="67" cy="47" r="2.5" fill="#1f2937"/>
+  <!-- Smile -->
+  <path d="M54 56 Q60 61 66 56" stroke="#1f2937" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Body -->
+  <path d="M26 105 C28 80, 42 74, 60 74 C78 74, 92 80, 94 105 Z" fill="#ea580c"/>
+  <polygon points="60,74 54,84 66,84" fill="#ffffff"/>
+</svg>

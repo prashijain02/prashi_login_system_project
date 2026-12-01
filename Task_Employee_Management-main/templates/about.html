@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}About - Employee Management System{% endblock %}
+
+{% block content %}
+
+    <div class="page-header">
+        <h1>About the Project</h1>
+        <p>Overview and details about this Django web application</p>
+    </div>
+
+    <div class="content-box">
+        <h2>Project Overview</h2>
+        <p>
+            The <strong>Employee Management Mini Project</strong> is a web application developed using the Python Django framework. 
+            The goal of this project is to manage and display employee profiles in an organized and intuitive interface without using a traditional relational database.
+        </p>
+        <p>
+            Instead of a database, all employee records are maintained in-memory within <code>views.py</code> as a structured Python list of dictionaries, demonstrating Django's template engine, dynamic URL dispatching, and static asset handling.
+        </p>
+    </div>
+
+    <div class="content-box">
+        <h2>Core Features & Architecture</h2>
+        <ul class="features-list">
+            <li><strong>In-Memory Data Storage:</strong> Employee data is defined and processed directly inside <code>views.py</code> without requiring database migrations.</li>
+            <li><strong>Dynamic URL Routing:</strong> Individual employee profile views are resolved dynamically via unique employee IDs (e.g., <code>/employee/101/</code>, <code>/employee/102/</code>).</li>
+            <li><strong>Template Inheritance:</strong> Built with a consistent layout using Django's template tags (<code>&#123;% block content %&#125;</code>, <code>&#123;% extends "base.html" %&#125;</code>).</li>
+            <li><strong>Bonus Salary Classification:</strong>
+                <ul>
+                    <li><strong>Senior Level:</strong> Salary &ge; ₹50,000</li>
+                    <li><strong>Mid Level:</strong> Salary &ge; ₹30,000 and &lt; ₹50,000</li>
+                    <li><strong>Junior Level:</strong> Salary &lt; ₹30,000</li>
+                </ul>
+            </li>
+            <li><strong>Static Assets:</strong> Profile avatar images and custom CSS styles served via Django's static files system.</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2>Technology Stack</h2>
+        <table class="details-table" style="margin-top: 15px;">
+            <tr>
+                <th>Backend Framework</th>
+                <td>Python &amp; Django</td>
+            </tr>
+            <tr>
+                <th>Data Storage</th>
+                <td>In-Memory List of Dictionaries in <code>views.py</code></td>
+            </tr>
+            <tr>
+                <th>Frontend &amp; Templating</th>
+                <td>HTML5, Django Template Language (DTL)</td>
+            </tr>
+            <tr>
+                <th>Styling</th>
+                <td>Custom Clean CSS (No external frameworks needed)</td>
+            </tr>
+        </table>
+    </div>
+
+{% endblock %}

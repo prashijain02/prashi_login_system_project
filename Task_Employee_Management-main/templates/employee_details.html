@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ employee.name }} - Employee Details{% endblock %}
+
+{% block content %}
+
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'employee_list' %}" class="btn btn-secondary btn-sm">&larr; Back to Employee Directory</a>
+    </div>
+
+    <div class="details-container">
+        
+        <div class="details-header">
+            <img src="{% static employee.profile_image %}" alt="{{ employee.name }}" class="details-avatar">
+            <div class="details-title">
+                <h2>{{ employee.name }}</h2>
+                <p>{{ employee.designation }} &bull; {{ employee.department }}</p>
+                <div>
+                    {% if employee.status == "Active" %}
+                        <span class="badge badge-active">{{ employee.status }}</span>
+                    {% else %}
+                        <span class="badge badge-on-leave">{{ employee.status }}</span>
+                    {% endif %}
+
+                    {% if employee.salary_level == "Senior Level" %}
+                        <span class="badge badge-senior">{{ employee.salary_level }}</span>
+                    {% elif employee.salary_level == "Mid Level" %}
+                        <span class="badge badge-mid">{{ employee.salary_level }}</span>
+                    {% else %}
+                        <span class="badge badge-junior">{{ employee.salary_level }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <table class="details-table">
+            <tbody>
+                <tr>
+                    <th>Employee ID</th>
+                    <td><strong>#{{ employee.id }}</strong></td>
+                </tr>
+                <tr>
+                    <th>Full Name</th>
+                    <td>{{ employee.name }}</td>
+                </tr>
+                <tr>
+                    <th>Department</th>
+                    <td>{{ employee.department }}</td>
+                </tr>
+                <tr>
+                    <th>Designation</th>
+                    <td>{{ employee.designation }}</td>
+                </tr>
+                <tr>
+                    <th>Experience</th>
+                    <td>{{ employee.experience }}</td>
+                </tr>
+                <tr>
+                    <th>City / Location</th>
+                    <td>{{ employee.city }}</td>
+                </tr>
+                <tr>
+                    <th>Monthly Salary</th>
+                    <td><strong>₹{{ employee.salary }}</strong></td>
+                </tr>
+                <tr>
+                    <th>Salary Classification</th>
+                    <td>
+                        <strong>{{ employee.salary_level }}</strong>
+                        <span style="color: #666; font-size: 13px; margin-left: 8px;">
+                            {% if employee.salary >= 50000 %}
+                                (&ge; ₹50,000)
+                            {% elif employee.salary >= 30000 %}
+                                (&ge; ₹30,000 and &lt; ₹50,000)
+                            {% else %}
+                                (&lt; ₹30,000)
+                            {% endif %}
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Employment Status</th>
+                    <td>{{ employee.status }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <a href="{% url 'employee_list' %}" class="btn btn-outline">Back to List</a>
+            <a href="{% url 'contact' %}" class="btn btn-primary">Contact HR</a>
+        </div>
+
+    </div>
+
+{% endblock %}

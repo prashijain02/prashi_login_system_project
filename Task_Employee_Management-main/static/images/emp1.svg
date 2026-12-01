@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="58" fill="#e8f0fe" stroke="#3b82f6" stroke-width="2"/>
+  <!-- Head -->
+  <circle cx="60" cy="45" r="22" fill="#fed7aa"/>
+  <!-- Hair -->
+  <path d="M38 42 C38 25, 82 25, 82 42 C82 32, 70 20, 60 20 C48 20, 38 32, 38 42 Z" fill="#374151"/>
+  <!-- Eyes -->
+  <circle cx="53" cy="46" r="2.5" fill="#1f2937"/>
+  <circle cx="67" cy="46" r="2.5" fill="#1f2937"/>
+  <!-- Smile -->
+  <path d="M54 55 Q60 60 66 55" stroke="#1f2937" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Body / Shirt -->
+  <path d="M26 105 C28 80, 42 74, 60 74 C78 74, 92 80, 94 105 Z" fill="#2563eb"/>
+  <!-- Collar -->
+  <polygon points="60,74 52,86 60,94 68,86" fill="#ffffff"/>
+  <polygon points="57,94 63,94 62,105 58,105" fill="#dc2626"/>
+</svg>

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Employee Directory - Employee Management System{% endblock %}
+
+{% block content %}
+
+    <div class="page-header">
+        <div>
+            <h1>Employee Directory</h1>
+            <p>Showing all active and registered employees</p>
+        </div>
+    </div>
+
+    <!-- Department Filter Form -->
+    <div class="filter-bar">
+        <form method="GET" action="{% url 'employee_list' %}" style="display: flex; align-items: center; gap: 10px; width: 100%; flex-wrap: wrap;">
+            <label for="dept-select">Filter by Department:</label>
+            <select name="department" id="dept-select" onchange="this.form.submit()">
+                <option value="">-- All Departments --</option>
+                {% for dept in departments %}
+                    <option value="{{ dept }}" {% if selected_dept == dept %}selected{% endif %}>{{ dept }}</option>
+                {% endfor %}
+            </select>
+            {% if selected_dept %}
+                <a href="{% url 'employee_list' %}" class="btn btn-secondary btn-sm">Clear Filter</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <!-- Employee Cards Grid -->
+    {% if employees %}
+        <div class="employee-grid">
+            {% for emp in employees %}
+                <div class="employee-card">
+                    <img src="{% static emp.profile_image %}" alt="{{ emp.name }}" class="card-avatar">
+                    <h3 class="card-name">{{ emp.name }}</h3>
+                    <p class="card-designation">{{ emp.designation }}</p>
+                    <p class="card-dept">{{ emp.department }}</p>
+
+                    <table class="card-info-table">
+                        <tr>
+                            <td>Employee ID:</td>
+                            <td><strong>#{{ emp.id }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Experience:</td>
+                            <td>{{ emp.experience }}</td>
+                        </tr>
+                        <tr>
+                            <td>City:</td>
+                            <td>{{ emp.city }}</td>
+                        </tr>
+                        <tr>
+                            <td>Salary:</td>
+                            <td>₹{{ emp.salary }}</td>
+                        </tr>
+                        <tr>
+                            <td>Salary Level:</td>
+                            <td>
+                                {% if emp.salary_level == "Senior Level" %}
+                                    <span class="badge badge-senior">{{ emp.salary_level }}</span>
+                                {% elif emp.salary_level == "Mid Level" %}
+                                    <span class="badge badge-mid">{{ emp.salary_level }}</span>
+                                {% else %}
+                                    <span class="badge badge-junior">{{ emp.salary_level }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Status:</td>
+                            <td>
+                                {% if emp.status == "Active" %}
+                                    <span class="badge badge-active">{{ emp.status }}</span>
+                                {% else %}
+                                    <span class="badge badge-on-leave">{{ emp.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    </table>
+
+                    <a href="{% url 'employee_details' emp.id %}" class="btn btn-primary btn-sm">View Full Details</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="content-box" style="text-align: center; padding: 40px 20px;">
+            <p style="font-size: 16px; color: #666;">No employees found matching the selected criteria.</p>
+            <a href="{% url 'employee_list' %}" class="btn btn-primary" style="margin-top: 10px;">Reset Filter</a>
+        </div>
+    {% endif %}
+
+{% endblock %}
